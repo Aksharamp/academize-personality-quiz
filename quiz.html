@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Academize - Personality Quiz</title>
+  <link rel="icon" href="logo.jpg" type="image/jpg">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .back1 {
+      background-image: url('backimage.jpg');
+      background-size: cover;
+      background-position: center;
+    }
+    .back {
+      background-image: url("backimage.jpg"); 
+      background-size: cover;
+      background-position: center;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+  <!-- Start Screen -->
+  <section id="start-screen" class="min-h-screen flex items-center justify-center back">
+    <div class="bg-black bg-opacity-60 text-white max-w-2xl p-10 rounded-xl shadow-lg text-center">
+      <h1 class="text-4xl font-bold mb-4">🎯 Personality Quiz</h1>
+      <hr>
+      <p class="mb-6 text-xl italic font-bold">Discover your personality type based on your answers.</p>
+      <p class="mb-6 text-lg leading-relaxed">
+        This quiz is designed to help you understand your unique personality type based on how you think, feel, and interact with the world.
+        <br><br>
+        ➤ Total of <strong>10 questions</strong><br>
+        ➤ Each with <strong>2 options</strong><br>
+        ➤ Modify answers any time<br>
+        ➤ Result includes <strong>4-letter personality type</strong> and trait scores<br><br>
+        Ready to discover what makes you uniquely YOU?
+      </p>
+      <button id="start-btn" class="bg-indigo-600 hover:bg-indigo-700 transition text-white px-6 py-2 rounded-full font-semibold">Start Quiz</button>
+    </div>
+  </section>
+
+  <!-- Quiz Container -->
+  <section id="quiz-container" class="hidden min-h-screen flex items-center justify-center back">
+    <div class="bg-white bg-opacity-90 max-w-3xl w-full p-8 rounded-xl shadow-lg">
+      <div class="flex justify-between items-center mb-4">
+        <span id="question-number" class="text-lg font-medium"></span>
+        <span id="progress-text" class="text-sm text-gray-600"></span>
+      </div>
+      <div class="w-full bg-gray-300 rounded-full h-2 mb-6">
+        <div id="progress-bar" class="bg-indigo-600 h-2 rounded-full w-0"></div>
+      </div>
+      <h2 id="question-text" class="text-2xl font-semibold mb-6"></h2>
+      <div id="options-container" class="space-y-4"></div>
+      <div class="flex justify-between mt-6">
+        <button id="prev-btn" class="bg-gray-400 text-white px-4 py-2 rounded hidden">Previous</button>
+        <button id="next-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Results Container -->
+  <section id="results-container" class="min-h-screen flex items-center justify-center bg-cover bg-center px-4 py-12 hidden" style="background-image: url('backimage.jpg');">
+    <div class="bg-gray-200 bg-opacity-90 text-dark font-semibold max-w-4xl w-full p-10 rounded-3xl shadow-xl text-center">
+      <!-- Dynamic Personality Type -->
+      <h2 id="personality-type" class="text-4xl font-bold mb-4"></h2>
+      <p id="personality-description" class="text-lg text-gray-700 mb-6"></p>
+
+      <!-- Dynamic Traits -->
+      <div id="traits-container" class="flex flex-wrap justify-center gap-3 mb-6"></div>
+
+      <!-- Score Breakdown -->
+      <h3 class="text-2xl font-semibold text-gray-800 mb-4">Scores</h3>
+      <div id="scores-container" class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-left text-gray-700 text-base mb-6">
+        <!-- Scores will be injected here -->
+      </div>
+
+      <!-- Restart Button -->
+      <button id="restart-btn" class="mt-4 bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-full transition duration-200">
+        Restart Quiz
+      </button>
+    </div>
+  </section>
+
+  <script>
+    const questions = [
+      {
+        question: "How do you typically recharge after a long day?",
+        options: [
+          { text: "Spending time with friends or at social events", type: "E" },
+          { text: "Quiet time alone with a book or movie", type: "I" }
+        ]
+      },
+      {
+        question: "When solving problems, you prefer to:",
+        options: [
+          { text: "Focus on concrete facts and details", type: "S" },
+          { text: "Look for patterns and possibilities", type: "N" }
+        ]
+      },
+      {
+        question: "When making decisions, you tend to:",
+        options: [
+          { text: "Consider logic and objective analysis", type: "T" },
+          { text: "Consider people's feelings and values", type: "F" }
+        ]
+      },
+      {
+        question: "How do you approach your daily life?",
+        options: [
+          { text: "With structure, plans, and organization", type: "J" },
+          { text: "With flexibility, spontaneity, and adaptability", type: "P" }
+        ]
+      },
+      {
+        question: "In group settings, you usually:",
+        options: [
+          { text: "Speak up and initiate conversation", type: "E" },
+          { text: "Listen and observe before speaking", type: "I" }
+        ]
+      },
+      {
+        question: "You are more interested in:",
+        options: [
+          { text: "What is real and actual", type: "S" },
+          { text: "What is possible and theoretical", type: "N" }
+        ]
+      },
+      {
+        question: "When giving feedback, you tend to be:",
+        options: [
+          { text: "Direct and straightforward", type: "T" },
+          { text: "Tactful and encouraging", type: "F" }
+        ]
+      },
+      {
+        question: "Your workspace is usually:",
+        options: [
+          { text: "Organized and tidy", type: "J" },
+          { text: "Creative and adaptive", type: "P" }
+        ]
+      },
+      {
+        question: "You prefer conversations about:",
+        options: [
+          { text: "People, experiences, and activities", type: "E" },
+          { text: "Ideas, concepts, and theories", type: "I" }
+        ]
+      },
+      {
+        question: "When learning something new, you prefer:",
+        options: [
+          { text: "Step-by-step instructions and practical examples", type: "S" },
+          { text: "Understanding the big picture and concepts", type: "N" }
+        ]
+      }
+    ];
+
+    const personalityTypes = {
+      "ISTJ": {
+        name: "The Analyst",
+        description: "Practical, responsible, and detailed-oriented. You value tradition, security, and quiet.",
+        traits: ["Organized", "Reliable", "Logical", "Dutiful"]
+      },
+      "ISFJ": {
+        name: "The Protector",
+        description: "Warm, considerate, and dedicated to helping others. You're loyal and value harmony.",
+        traits: ["Supportive", "Reliable", "Observant", "Patient"]
+      },
+      "INFJ": {
+        name: "The Counselor",
+        description: "Insightful, creative, and principled. You seek meaning and connection in all things.",
+        traits: ["Insightful", "Idealistic", "Determined", "Compassionate"]
+      },
+      "INTJ": {
+        name: "The Mastermind",
+        description: "Strategic, innovative, and independent. You have high standards and value knowledge.",
+        traits: ["Strategic", "Independent", "Analytical", "Determined"]
+      },
+      "ISTP": {
+        name: "The Troubleshooter",
+        description: "Practical problem-solver who values efficiency. You're adaptable and enjoy hands-on activity.",
+        traits: ["Adaptable", "Logical", "Observant", "Independent"]
+      },
+      "ISFP": {
+        name: "The Aesthetic",
+        description: "Gentle, sensitive, and spontaneous. You appreciate beauty and live in the moment.", 
+        traits: ["Artistic", "Adaptable", "Compassionate", "Observant"]
+      },
+      "INFP": {
+        name: "The Dreamer",
+        description: "Idealistic, empathetic and authentic. You seek personal growth and deep connection.", 
+        traits: ["Idealistic", "Empathetic", "Creative", "Authentic"]
+      },
+      "INTP": {
+        name: "The Philosopher",
+        description: "Analytical, curious and theoretical. You enjoy exploring ideas and solving complex problems.", 
+        traits: ["Analytical", "Innovative", "Objective", "Curious"]
+      },
+      "ESTP": {
+        name: "The Activator",
+        description: "Energetic, practical and spontaneous. You enjoy action and making things happen",
+        traits: ["Energetic", "Adaptable", "Practical", "Persuasive"]
+      },
+      "ESFP": {
+        name: "The Entertainer",
+        description: "Enthusiastic, friendly and spontaneous. You enjoy people and experiences in the moment", 
+        traits: ["Enthusiastic", "Friendly", "Spontaneous", "Practical"]
+      },
+      "ENFP": {
+        name: "The Champion",
+        description: "Enthusiastic, creative and people-oriented. You see possibilities everywhere", 
+        traits: ["Enthusiastic", "Creative", "Empathetic", "Spontaneous"]
+      },
+      "ENTP": {
+        name: "The Visionary",
+        description: "Quick, ingenious, and outspoken. You enjoy intellectual challenges and possibilities", 
+        traits: ["Enthusiastic", "Analytical", "Innovative", "Adaptable"]
+      },
+      "ESTJ": {
+        name: "The Organizer",
+        description: "Practical, direct and structured. You value tradition and getting things done", 
+        traits: ["Organized", "Practical", "Logical", "Decisive"]
+      },
+      "ESFJ": {
+        name: "The Supporter",
+        description: "Warm, cooperative and responsible. You value harmony and helping others.", 
+        traits: ["Supportive", "Organized", "Practical", "Cooperative"]
+      },
+      "ENFJ": {
+        name: "The Teacher",
+        description: "Warm, empathetic and responsible. You inspire others and value meaningful connection", 
+        traits: ["Empathetic", "Organized", "Supportive", "Inspiring"]
+      },
+      "ENTJ": {
+        name: "The Strategist",
+        description: "Strategic, logical and efficient. You're a natural leader who values competence.", 
+        traits: ["Strategic", "Decisive", "Efficient", "Confident"]
+      }
+    };
+
+    let currentQuestionIndex = 0;
+    let userAnswers = Array(questions.length).fill(null);
+
+    // DOM Elements
+    const elements = {
+      startScreen: document.getElementById('start-screen'),
+      quizContainer: document.getElementById('quiz-container'),
+      resultsContainer: document.getElementById('results-container'),
+      startBtn: document.getElementById('start-btn'),
+      prevBtn: document.getElementById('prev-btn'),
+      nextBtn: document.getElementById('next-btn'),
+      restartBtn: document.getElementById('restart-btn'),
+      questionNumber: document.getElementById('question-number'),
+      progressText: document.getElementById('progress-text'),
+      progressBar: document.getElementById('progress-bar'),
+      questionText: document.getElementById('question-text'),
+      optionsContainer: document.getElementById('options-container'),
+      personalityType: document.getElementById('personality-type'),
+      personalityDescription: document.getElementById('personality-description'),
+      traitsContainer: document.getElementById('traits-container'),
+      scoresContainer: document.getElementById('scores-container')
+    };
+
+    // Event Listeners
+    elements.startBtn.addEventListener('click', startQuiz);
+    elements.prevBtn.addEventListener('click', showPreviousQuestion);
+    elements.nextBtn.addEventListener('click', handleNextButton);
+    elements.restartBtn.addEventListener('click', restartQuiz);
+
+    // Start the quiz
+    function startQuiz() {
+      elements.startScreen.classList.add('hidden');
+      elements.quizContainer.classList.remove('hidden');
+      elements.resultsContainer.classList.add('hidden');
+      currentQuestionIndex = 0;
+      userAnswers = Array(questions.length).fill(null);
+      showQuestion(currentQuestionIndex);
+    }
+
+    // Show a question by index
+    function showQuestion(index) {
+      const question = questions[index];
+
+      // Update question and progress
+      elements.questionText.textContent = question.question;
+      elements.questionNumber.textContent = `Question ${index + 1} of ${questions.length}`;
+      const progressPercent = Math.round(((index + 1) / questions.length) * 100);
+      elements.progressBar.style.width = `${progressPercent}%`;
+      elements.progressText.textContent = `${progressPercent}% Complete`;
+
+      // Render options
+      elements.optionsContainer.innerHTML = '';
+      question.options.forEach((option, i) => {
+        const btn = document.createElement('button');
+        btn.textContent = option.text;
+        btn.className = `option-btn w-full text-left p-4 rounded-lg border ${userAnswers[index] === i ? 'bg-indigo-100 border-indigo-300' : 'bg-white border-gray-300'} hover:bg-indigo-50 transition`;
+        btn.addEventListener('click', () => selectOption(i));
+        elements.optionsContainer.appendChild(btn);
+      });
+
+      // Update navigation buttons
+      elements.prevBtn.classList.toggle('hidden', index === 0);
+      elements.nextBtn.textContent = index === questions.length - 1 ? 'See Results' : 'Next';
+      elements.nextBtn.disabled = userAnswers[index] === null;
+    }
+
+    // Save selected answer
+    function selectOption(optionIndex) {
+      userAnswers[currentQuestionIndex] = optionIndex;
+      elements.nextBtn.disabled = false;
+      showQuestion(currentQuestionIndex);
+    }
+
+    // Navigate to previous question
+    function showPreviousQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        showQuestion(currentQuestionIndex);
+      }
+    }
+
+    // Navigate to next or show results
+    function handleNextButton() {
+      if (currentQuestionIndex < questions.length - 1) {
+        currentQuestionIndex++;
+        showQuestion(currentQuestionIndex);
+      } else {
+        showResults();
+      }
+    }
+
+    // Calculate MBTI result and percentages
+    function calculateResults() {
+      const counts = { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 };
+
+      userAnswers.forEach((ans, i) => {
+        if (ans !== null) {
+          const type = questions[i].options[ans].type;
+          counts[type]++;
+        }
+      });
+
+      const total = {
+        EI: counts.E + counts.I,
+        SN: counts.S + counts.N,
+        TF: counts.T + counts.F,
+        JP: counts.J + counts.P
+      };
+
+      const percentages = {
+        E: total.EI > 0 ? Math.round((counts.E / total.EI) * 100) : 50,
+        I: total.EI > 0 ? Math.round((counts.I / total.EI) * 100) : 50,
+        S: total.SN > 0 ? Math.round((counts.S / total.SN) * 100) : 50,
+        N: total.SN > 0 ? Math.round((counts.N / total.SN) * 100) : 50,
+        T: total.TF > 0 ? Math.round((counts.T / total.TF) * 100) : 50,
+        F: total.TF > 0 ? Math.round((counts.F / total.TF) * 100) : 50,
+        J: total.JP > 0 ? Math.round((counts.J / total.JP) * 100) : 50,
+        P: total.JP > 0 ? Math.round((counts.P / total.JP) * 100) : 50
+      };
+
+      const resultType = [
+        counts.E >= counts.I ? 'E' : 'I',
+        counts.S >= counts.N ? 'S' : 'N',
+        counts.T >= counts.F ? 'T' : 'F',
+        counts.J >= counts.P ? 'J' : 'P'
+      ].join('');
+
+      return { type: resultType, percentages };
+    }
+
+    // Display result screen
+    function showResults() {
+      elements.quizContainer.classList.add('hidden');
+      elements.resultsContainer.classList.remove('hidden');
+
+      const result = calculateResults();
+      const personality = personalityTypes[result.type] || {
+        name: "Unknown",
+        description: "We couldn't determine your personality type.",
+        traits: []
+      };
+
+      elements.personalityType.textContent = `${personality.name} (${result.type})`;
+      elements.personalityDescription.textContent = personality.description;
+
+      // Display traits
+      elements.traitsContainer.innerHTML = '';
+      personality.traits.forEach(trait => {
+        const span = document.createElement('span');
+        span.className = 'bg-indigo-100 text-indigo-800 px-4 py-2 rounded-full font-medium';
+        span.textContent = trait;
+        elements.traitsContainer.appendChild(span);
+      });
+
+      // Display scores
+      elements.scoresContainer.innerHTML = '';
+      const dimensions = [
+        { name: "Extrovert", key: "E" },
+        { name: "Introvert", key: "I" },
+        { name: "Sensing", key: "S" },
+        { name: "Intuitive", key: "N" },
+        { name: "Thinking", key: "T" },
+        { name: "Feeling", key: "F" },
+        { name: "Judging", key: "J" },
+        { name: "Perceiving", key: "P" }
+      ];
+
+      dimensions.forEach(dim => {
+        const div = document.createElement('div');
+        div.className = 'flex items-center';
+        div.innerHTML = `
+          <span class="w-24 font-medium">${dim.name}:</span>
+          <div class="flex-1 bg-gray-300 rounded-full h-4">
+            <div class="bg-indigo-600 h-4 rounded-full" style="width: ${result.percentages[dim.key]}%"></div>
+          </div>
+          <span class="w-10 text-right ml-2">${result.percentages[dim.key]}%</span>
+        `;
+        elements.scoresContainer.appendChild(div);
+      });
+    }
+
+    // Restart the quiz
+    function restartQuiz() {
+      elements.resultsContainer.classList.add('hidden');
+      startQuiz();
+    }
+  </script>
+</body>
+</html> 

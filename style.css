@@ -1,0 +1,277 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-image: url("backimage.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: #fff;
+}
+
+
+fieldset {
+    width: 300px;
+    padding: 30px 20px;
+    border: 2px solid #007bff;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    color: #000;
+}
+
+legend {
+    font-size: 18px;
+    font-weight: bold;
+    color: #007bff;
+    padding: 0 10px;
+}
+
+label {
+    display: inline-block;
+    width: 80px;
+    margin-bottom: 10px;
+    font-weight: 500;
+    color: #333;
+}
+
+input[type="text"],
+input[type="password"] {
+    width: calc(100% - 90px);
+    padding: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background-color: #007bff;
+    color: white;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+.info-link {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+    color: #333;
+}
+
+/* Navbar */
+.navbar {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+}
+
+.navbar ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar ul li {
+    display: inline;
+    margin-left: 20px;
+}
+
+.navbar ul li a {
+    text-decoration: none;
+    color: #007bff;
+    font-weight: bold;
+}
+
+.navbar ul li a:hover {
+    text-decoration: underline;
+}
+
+/* Home Page Content */
+
+/* Navbar */
+.navbar {
+     /* semi-transparent background */
+    padding: 10px 20px;
+    text-align: right;
+}
+
+.navbar ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar li {
+    display: inline;
+    margin-left: 20px;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.navbar a:hover {
+    color: #00ffff;
+}
+
+/* Main Content */
+.home-container {
+    text-align: center;
+    max-width: 700px;
+    margin: 10px;
+    padding: 50px 30px;
+    background-color: rgba(85, 78, 78, 0.5); /* transparent background for contrast */
+    border-radius: 15px;
+    
+}
+
+/* Headline */
+.home-container h1 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+/* Paragraph text */
+.home-container p {
+    font-size: 18px;
+    color: #f1f1f1;
+}
+
+/* Start Quiz button */
+.start-btn {
+    margin-top: 25px;
+    padding: 12px 30px;
+    background-color: #007bff;
+    border: none;
+    color: white;
+    font-size: 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.start-btn:hover {
+    background-color: #0056b3;
+}
+
+/* Profile Box Styling */
+.profile-box {
+    position: absolute;
+    top: 60px;
+    right: 20px;
+    width: 220px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid #007bff;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    padding: 15px;
+    z-index: 10;
+    display: none; /* hidden by default */
+}
+
+.profile-box p {
+    margin: 10px 0;
+    color: #333;
+}
+
+.profile-box button {
+    width: 100%;
+    padding: 8px;
+    background-color: #007bff;
+    border: none;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.profile-box button:hover {
+    background-color: #0056b3;
+}
+
+
+.about-container {
+    max-width: 800px;
+    margin: 100px auto;
+    padding: 40px;
+    background-color: rgba(12, 12, 12, 0.5);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(175, 214, 235, 0.2);
+    color:rgb(198, 243, 243);
+    font-size: 22px;
+    line-height: 1.6;
+    text-align: center;
+}
+.about-container h1 {
+    font-size: 36px;
+    color: #f9faff;
+    margin-bottom: 20px;
+    font-weight: bold;
+
+}
+
+.back-btn {
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: white;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.back-btn:hover {
+    background-color: #0056b3;
+}
+
+.quiz-container, .result-container {
+  max-width: 600px;
+  margin: auto;
+  padding: 2rem;
+  background: white;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.option-btn {
+  display: block;
+  margin: 0.5rem auto;
+  padding: 0.8rem;
+  background-color: #eee;
+  border: none;
+  border-radius: 5px;
+  width: 100%;
+  transition: 0.2s;
+}
+
+.option-btn:hover,
+.option-btn.selected {
+  background-color: #5c4dff;
+  color: white;
+}
+
+.navigation button {
+  margin: 1rem;
+  padding: 0.7rem 1.5rem;
+  background-color: #5c4dff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+}

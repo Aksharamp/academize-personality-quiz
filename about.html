@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>About | Academize</title>
+  <link rel="icon" href="logo.jpg" type="image/jpg">
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    @keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounce-slow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(99, 102, 241, 0.6);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.8s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in-up 0.6s ease-out forwards;
+}
+
+.animate-bounce-slow {
+  animation: bounce-slow 1.8s ease-in-out infinite;
+}
+
+.animate-glow {
+  animation: glow 3s ease-in-out infinite;
+}
+
+   </style>
+</head>
+<body>
+  <!-- Navbar -->
+
+  <!-- About Content -->
+ <section class="about-container max-w-3xl mx-auto px-6 py-12 text-center border-4 border-indigo-200 rounded-3xl shadow-xl relative overflow-hidden animate-glow">
+  <h1 class="text-4xl font-extrabold text-indigo-700 mb-4 animate-bounce-slow">
+    About <span class="text-black">Academize</span>
+  </h1>
+  <hr class="border-t-2 border-indigo-300 w-24 mx-auto mb-6 opacity-0 animate-fade-in delay-[300ms]" />
+  
+  <p class="text-lg text-gray-700 mb-4 opacity-0 animate-fade-in-up delay-[500ms]">
+    <strong>Academize</strong> is your personalized companion for discovering your personality through engaging and interactive quizzes.
+  </p>
+  <p class="text-lg text-gray-700 mb-4 opacity-0 animate-fade-in-up delay-[700ms]">
+    We provide deep insights into your traits and behaviors to support self-growth, career planning, and personal development.
+  </p>
+  <p class="text-lg text-gray-700 opacity-0 animate-fade-in-up delay-[900ms]">
+    Whether you're a student or a working professional, <span class="font-medium text-indigo-600">Academize</span> offers a fun, insightful, and empowering experience.
+  </p>
+
+  <!-- Optional animated glowing background element -->
+  <div class="absolute top-0 left-0 w-full h-full pointer-events-none z-[-1] bg-gradient-to-br from-indigo-100/30 via-transparent to-indigo-200/30 blur-2xl animate-pulse"></div>
+</section>
+  <!-- Back Button -->
+<div style="text-align: center; margin-top: 30px;">
+  <a href="home.html">
+    <button class="back-btn">← Back to Home</button>
+  </a>
+</div>
+
+</body>
+</html>

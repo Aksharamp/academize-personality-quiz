@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Academize</title>
+  <link rel="icon" href="logo.jpg" type="image/jpg">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <fieldset style="width: 300px; margin: 100px auto; padding: 20px;">
+    <legend>Create an Account</legend>
+
+    <form onsubmit="redirectToHome(); return false;">
+      <p><label for="username">Username</label><br /><input type="text" id="username" name="username" required autocomplete="on"></p>
+      <p><label for="password">Password</label><br /><input type="password" id="password" name="password" required autocomplete="on"></p>
+      <p><label for="confirm">Confirm</label><br /><input type="password" id="confirm" name="confirm" required autocomplete="on"></p>
+      <button type="submit">Sign Up</button>
+    </form>
+
+    <p class="info-link">Already have an account? <a href="index.html">Login</a></p>
+  </fieldset>
+
+  <script>
+  function redirectToHome() {
+    const username = document.getElementById("username").value;
+    localStorage.setItem("username", username); // Save to localStorage
+    window.location.href = "home.html"; // Go to homepage
+  }
+</script>
+
+</body>
+</html>
