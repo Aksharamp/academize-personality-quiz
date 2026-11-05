@@ -16,8 +16,6 @@ Academize is a responsive web-based personality quiz application that helps user
 - JavaScript
 - LocalStorage
 
-## Screenshots
-(Add screenshots here)
 
 ## Team Members
 - Akshara M P
